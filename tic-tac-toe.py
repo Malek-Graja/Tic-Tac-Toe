@@ -1,4 +1,27 @@
 from array import array
+import tkinter as tk
+
+window = tk.Tk()
+window.title("Tic Tac Toe")
+window.geometry("900x800")
+
+label = tk.Label(window, text="Bienvenue dans le jeu du X/O !", font=("Arial", 20))
+label.pack(pady=20)
+grid_frame = tk.Frame(window, bg="black")
+grid_frame.pack()
+
+def create_btn(row, col):
+    btn = tk.Button(grid_frame, text="", font=("Arial", 40), width=5, height=2,
+                    relief="flat", bg="white", fg="black", activebackground="white",
+                    command=lambda r=row, c=col: make_move(board, r, c, player))
+    btn.grid(row=row, column=col, padx=2, pady=2)
+    return btn
+
+def update_btn(row, col, player):
+    btn = buttons[row][col]
+    if board[row][col] == 0:
+        symbol = "X" if player == 1 else "O"
+        btn.config(text=symbol, state="disabled", disabledforeground="black")
 
 def create_board():
     board = [
@@ -11,9 +34,13 @@ def create_board():
 def make_move(board, row, col, player):
     if board[row][col] == 0:
         board[row][col] = player
-        return True
+        update_btn(row, col, player)
+        if player == 1:
+            player = 2
+        else:
+            player = 1
     else:
-        print("mouvement invalide ! Case déjà occupée.")
+        label.config(text="Case déjà occupée ! Veuillez choisir une autre case.", fg="red")
         return False
 
 def check_winner(board):
@@ -73,13 +100,16 @@ def print_board(board):
     
 #main program
 
-print("Bienvenue dans le jeu du X/O !")
+board = create_board()
+player = 1
+
+buttons = [[None for _ in range(3)] for _ in range(3)]
+
+for i in range(3):
+    for j in range(3):
+        buttons[i][j] = create_btn(i, j)
 
 while True:
-    board = create_board()
-    player = 1
-
-    while True:
         print_board(board)
         print("Joueur", player, "à vous de jouer !")
         row = int(input("Entrez le numéro de la ligne (0-2) : "))
@@ -95,8 +125,5 @@ while True:
                 break
             player = switch_player(player)
 
-    play_again = input("Voulez-vous rejouer ? (o/n) : ")
-    if play_again != "o":
-        print("Merci d'avoir joué !")
-        break
 
+window.mainloop()
