@@ -1,27 +1,17 @@
 from array import array
 import tkinter as tk
 
-window = tk.Tk()
-window.title("Tic Tac Toe")
-window.geometry("900x800")
-
-label = tk.Label(window, text="Bienvenue dans le jeu du X/O !", font=("Arial", 20))
-label.pack(pady=20)
-grid_frame = tk.Frame(window, bg="black")
-grid_frame.pack()
-
 def create_btn(row, col):
     btn = tk.Button(grid_frame, text="", font=("Arial", 40), width=5, height=2,
                     relief="flat", bg="white", fg="black", activebackground="white",
-                    command=lambda r=row, c=col: make_move(board, r, c, player))
+                    command=lambda r=row, c=col: make_move(r, c))
     btn.grid(row=row, column=col, padx=2, pady=2)
     return btn
 
 def update_btn(row, col, player):
     btn = buttons[row][col]
-    if board[row][col] == 0:
-        symbol = "X" if player == 1 else "O"
-        btn.config(text=symbol, state="disabled", disabledforeground="black")
+    symbol = "X" if player == 1 else "O"
+    btn.config(text=symbol, fg="black")
 
 def create_board():
     board = [
@@ -31,16 +21,29 @@ def create_board():
     ]
     return board
 
-def make_move(board, row, col, player):
+def make_move(row, col):
+    global player
     if board[row][col] == 0:
         board[row][col] = player
         update_btn(row, col, player)
-        if player == 1:
-            player = 2
+        print(print_board(board))
+        if check_winner(board) == True:
+            label2.config(text=f"Le joueur {player} a gagné !", fg="green")
+            for i in range(3):
+                for j in range(3):
+                    buttons[i][j].config(state="disabled")
+            return True
+        elif check_draw(board) == True:
+            label2.config(text="Match nul !", fg="blue")
+            return True
         else:
-            player = 1
+            if player == 1:
+                player = 2
+            else:
+                player = 1
+            label2.config(text=f"C'est au tour du joueur {player}.", fg="black")
     else:
-        label.config(text="Case déjà occupée ! Veuillez choisir une autre case.", fg="red")
+        label2.config(text="Case déjà occupée ! Veuillez choisir une autre case.", fg="red")
         return False
 
 def check_winner(board):
@@ -64,11 +67,7 @@ def check_draw(board):
         if 0 in row:
             return False
     return True
-def switch_player(player):
-    if player == 1:
-        return 2
-    else:
-        return 1
+
 def print_board(board):
     for row in board:
         spot_a = row[0]
@@ -100,6 +99,19 @@ def print_board(board):
     
 #main program
 
+window = tk.Tk()
+window.title("Tic Tac Toe")
+window.geometry("900x800")
+
+label = tk.Label(window, text="Bienvenue dans le jeu du X/O !", font=("Arial", 20))
+label.pack(pady=20)
+
+label2 = tk.Label(window, text="Le joueur 1 est X et le joueur 2 est O.", font=("Arial", 16))
+label2.pack(pady=40)
+
+grid_frame = tk.Frame(window, bg="black")
+grid_frame.pack()
+
 board = create_board()
 player = 1
 
@@ -108,22 +120,5 @@ buttons = [[None for _ in range(3)] for _ in range(3)]
 for i in range(3):
     for j in range(3):
         buttons[i][j] = create_btn(i, j)
-
-while True:
-        print_board(board)
-        print("Joueur", player, "à vous de jouer !")
-        row = int(input("Entrez le numéro de la ligne (0-2) : "))
-        col = int(input("Entrez le numéro de la colonne (0-2) : "))
-        if make_move(board, row, col, player) == True:
-            if check_winner(board):
-                print_board(board)
-                print("Félicitations ! Le joueur", player, "a gagné !")
-                break
-            elif check_draw(board):
-                print_board(board)
-                print("Match nul !")
-                break
-            player = switch_player(player)
-
 
 window.mainloop()
