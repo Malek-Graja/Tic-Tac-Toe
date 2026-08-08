@@ -96,6 +96,16 @@ def print_board(board):
             spot_c = "O"
         print(spot_a + " | " + spot_b + " | " + spot_c)
         print("---------")
+
+def reset_game():
+    global player, board
+    board = create_board()
+    player = 1
+    label2.config(text="Le joueur 1 est X et le joueur 2 est O.", fg="black")
+    for i in range(3):
+        for j in range(3):
+            buttons[i][j].config(text="", state="normal", fg="black")
+
     
 #main program
 
@@ -112,6 +122,9 @@ label2.pack(pady=40)
 grid_frame = tk.Frame(window, bg="black")
 grid_frame.pack()
 
+reset_button = tk.Button(window, text="Recommencer", font=("Arial", 16), command=reset_game)
+reset_button.pack(pady=20)
+
 board = create_board()
 player = 1
 
@@ -119,6 +132,6 @@ buttons = [[None for _ in range(3)] for _ in range(3)]
 
 for i in range(3):
     for j in range(3):
-        buttons[i][j] = create_btn(i, j)
+        buttons[i][j] = create_btn(i, j)    
 
 window.mainloop()
