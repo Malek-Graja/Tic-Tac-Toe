@@ -1,0 +1,55 @@
+{
+    "users": {
+        "Malek": "Ma301009"
+    },
+    "history": [
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Le joueur 2 a gagn\u00e9 !",
+            "date": "2026-08-12 18:10:01"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Match nul !",
+            "date": "2026-08-12 18:10:38"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Le joueur 1 a gagn\u00e9 !",
+            "date": "2026-08-12 18:10:48"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Match nul !",
+            "date": "2026-08-12 18:12:56"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Match nul !",
+            "date": "2026-08-12 18:23:04"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Match nul !",
+            "date": "2026-08-12 18:24:57"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Match nul !",
+            "date": "2026-08-12 18:25:02"
+        },
+        {
+            "player1": "Malek",
+            "player2": "Joueur 2",
+            "winner": "Le joueur 1 a gagn\u00e9 !",
+            "date": "2026-08-12 18:25:05"
+        }
+    ]
+}
